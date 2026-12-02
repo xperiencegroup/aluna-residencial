@@ -1,5 +1,4 @@
 // íconos en componentes
-import ClickIcon from "@/assets/icons/components/click-icon";
 import WarehouseIcon from "@/assets/icons/components/warehouse-icon";
 import MathIcon from "@/assets/icons/components/math-icon";
 import PinIcon from "@/assets/icons/components/pin-icon";
@@ -21,16 +20,10 @@ import PlanoIcon from "@/assets/icons/components/plano-icon";
 
 export const NAV_LINKS = [
   { id: "nosotros", label: "Nosotros", href: "#nosotros", icon: PeopleIcon },
-  {
-    id: "xperiencia",
-    label: "Xperiencia",
-    href: "#xperiencia",
-    icon: ClickIcon,
-  },
   { id: "proyecto", label: "Proyecto", href: "#proyecto", icon: WarehouseIcon },
   {
     id: "cotizador",
-    label: "Cotizador",
+    label: "Lista de espera",
     href: "#cotizador",
     icon: MathIcon,
   },
@@ -41,7 +34,6 @@ export const NAV_LINKS = [
     icon: PinIcon,
   },
 ];
-
 export const proyectoLinks = [
   { id: "plano", label: "Plano de Conjunto", href: "#plano", icon: PlanoIcon },
   {

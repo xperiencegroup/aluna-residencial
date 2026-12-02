@@ -89,11 +89,13 @@ export function PhoneField<T extends FieldValues>({
   name,
   id,
   label,
+  className,  
 }: {
   control: Control<T>;
   name: Path<T>;
   id: string;
   label?: string;
+  className?: string;   
 }) {
   const valido = useRef(false);
   const {
@@ -126,7 +128,7 @@ export function PhoneField<T extends FieldValues>({
           separateDialCode
           inputProps={{
             id,
-            className: phoneInputClass,
+            className: className ?? phoneInputClass, 
             autoComplete: "tel",
             placeholder: "0000 0000",
             onBlur: field.onBlur,

@@ -1,7 +1,7 @@
 import { Outlet } from "react-router";
 import Navbar from "../pages/home/components/navbar";
 import Footer from "@/pages/home/components/footer";
-import FloatinActions from "@/components/floatin-actions";
+import FloatinActions from "@/components/floating-actions";
 
 export default function Layout() {
   return (

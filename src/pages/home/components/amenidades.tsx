@@ -1,31 +1,20 @@
 import { useState } from "react";
 
 // icons
-import FillButton from "@/components/fill-button";
 import PillButton from "@/components/pill-button";
-import DownloadIcon from "@/assets/icons/components/download-icon";
-import { useSearchParams } from "react-router";
 
 import { amenidades, type Amenidad } from "@/data/amenidades";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { AmenidadImage } from "./amenidad-image/amenidad-image";
-import { getLeadGuardado } from "@/lib/leads";
 
 export default function Amenidades() {
-  const [selected, setSelected] = useState(amenidades[0]);
-  const [, setSearchParams] = useSearchParams();
+  const [selected, setSelected] = useState(amenidades[0]);  
 
   const onSelect = (amenidad: Amenidad) => {
     if (amenidad.id === selected.id) return;
     setSelected(amenidad);
   };
 
-  const onRecorrido = () => {
-    // si ya se hizo el form antes, se lo salta
-    if (getLeadGuardado()) return;
-
-    setSearchParams({ form: "xperience" }, { state: { origen: "brochure" } });
-  };
   return (
     <section
       id="amenidades"
@@ -148,15 +137,6 @@ export default function Amenidades() {
             </div>
           </div>
         </MotionConfig>
-
-        {/* download brochure */}
-        <FillButton
-          Icon={DownloadIcon}
-          onClick={onRecorrido}
-          variant="proposito"
-        >
-          Descargar Brochure
-        </FillButton>
       </div>
     </section>
   );

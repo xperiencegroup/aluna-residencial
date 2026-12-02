@@ -3,25 +3,34 @@ import { useForm } from "react-hook-form";
 
 // icons
 import userIcon from "@/assets/icons/form/user-icon.svg";
-import phoneIcon from "@/assets/icons/form/phone-icon.svg";
 import mailIcon from "@/assets/icons/form/mail-icon.svg";
 import modelIcon from "@/assets/icons/form/model-icon.svg";
 import PillButton from "./pill-button";
 import ArrowIcon from "@/assets/icons/components/arrow-icon";
+import { PhoneField } from "./forms/fields";
+import {
+  entrarListaEspera,
+  MODELOS_LISTA_ESPERA,
+  type ModeloListaEspera,
+} from "@/lib/leads";
 
 type CotizaValues = {
   nombre: string;
-  telefono: string;
+  telefono: string; // E.164 (lo llena PhoneField)
   correo: string;
   modelo: string;
 };
-
-const modelos = ["ALUNA 75", "ALUNA 88", "ALUNA 96", "ALUNA 105"];
 
 /* Clases compartidas.
    - pl-[56px] deja espacio al icono
    - aria-[invalid=true]: pinta el borde de rojo cuando hay error */
 const input = `w-full py-[20px] max-md:py-[16px] min-[1920px]:py-[26px] pl-[55px] min-[1920px]:pl-[68px] pr-[20px] rounded-[10px] min-[1920px]:rounded-[12px] drop-shadow
+  border border-origen bg-white text-origen placeholder:text-origen/50
+  formulario-input italic outline-none transition-colors duration-200
+  aria-[invalid=true]:border-error`;
+
+/* Teléfono: mismo estilo, sin padding izquierdo (lo calcula intl-tel-input) */
+const inputTelefono = `w-full py-[20px] max-md:py-[16px] min-[1920px]:py-[26px] pr-[20px] rounded-[10px] min-[1920px]:rounded-[12px] drop-shadow
   border border-origen bg-white text-origen placeholder:text-origen/50
   formulario-input italic outline-none transition-colors duration-200
   aria-[invalid=true]:border-error`;
@@ -57,6 +66,7 @@ export default function FormularioCotiza() {
 
   const {
     register,
+    control,
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
@@ -68,7 +78,12 @@ export default function FormularioCotiza() {
   const onSubmit = async (data: CotizaValues) => {
     try {
       setStatus("idle");
-      console.log(data);
+      await entrarListaEspera({
+        nombre: data.nombre,
+        correo: data.correo,
+        telefono: data.telefono,
+        modelo: data.modelo as ModeloListaEspera,
+      });
       /* track(TRACK.cotizador.submit, { id: data.modelo, origen: "cotizador" }); */
       reset();
       setStatus("success");
@@ -108,34 +123,13 @@ export default function FormularioCotiza() {
         )}
       </div>
 
-      {/* teléfono */}
-      <div className="relative">
-        <img src={phoneIcon} alt="" aria-hidden="true" className={icon} />
-        <input
-          id="telefono"
-          type="tel"
-          inputMode="tel"
-          autoComplete="tel"
-          placeholder="Número de teléfono"
-          aria-label="Número de teléfono"
-          aria-invalid={!!errors.telefono}
-          aria-describedby={errors.telefono ? "telefono-error" : undefined}
-          className={input}
-          {...register("telefono", {
-            required: "Escribe tu número de teléfono",
-            pattern: {
-              value: /^[+\d][\d\s-]{7,14}$/,
-              message: "Ingresa un teléfono válido",
-            },
-          })}
-        />
-        {errors.telefono && (
-          <p id="telefono-error" role="alert" className={error}>
-            <ErrorIcon />
-            {errors.telefono.message}
-          </p>
-        )}
-      </div>
+      {/* teléfono (intl-tel-input, guarda E.164) */}
+      <PhoneField
+        control={control}
+        name="telefono"
+        id="telefono"
+        className={inputTelefono}
+      />
 
       {/* correo */}
       <div className="relative">
@@ -179,7 +173,7 @@ export default function FormularioCotiza() {
           <option value="" disabled>
             Modelo de interés
           </option>
-          {modelos.map((m) => (
+          {MODELOS_LISTA_ESPERA.map((m) => (
             <option key={m} value={m} className="text-origen">
               {m}
             </option>

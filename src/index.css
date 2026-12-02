@@ -35,7 +35,7 @@ img {
 }
 
 /* Paleta de Aluna
-   Base + 4 derivados (1 = mÃ¡s cercano al base, 4 = mÃ¡s claro) */
+   Base + 4 derivados (1 = más cercano al base, 4 = más claro) */
 @theme {
   --color-beige: #f2ece1;
 
@@ -153,3 +153,5 @@ img {
 .iti {
   width: 100%;
 }
+
+@custom-variant short (@media (max-height: 800px));

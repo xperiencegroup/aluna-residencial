@@ -16,6 +16,12 @@ const mobileLinks = links.flatMap((link) =>
   link.id === "proyecto" ? proyectoLinks : [link],
 );
 
+/* El menú de escritorio va: links antes de Proyecto · dropdown Proyecto · links después */
+const iProyecto = links.findIndex((l) => l.id === "proyecto");
+const proyecto = links[iProyecto];
+const linksAntes = links.slice(0, iProyecto);
+const linksDespues = links.slice(iProyecto + 1);
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
@@ -74,7 +80,7 @@ export default function Navbar() {
     };
   }, [isProyectoSelected]);
 
-  const ProyectoIcon = links[2].icon;
+  const ProyectoIcon = proyecto.icon;
 
   const pill = `group inline-flex flex justify-center items-center gap-[10px] rounded-[30px] border-2 border-beige px-[20px] py-[10px] button font-medium text-beige bg-proposito drop-shadow transition-colors duration-200 
   hover:opacity-65 
@@ -98,9 +104,9 @@ export default function Navbar() {
         </a>
 
         {/* Links escritorio */}
-        <ul className="hidden flex-1 items-center justify-evenly lg:flex min-[1440px]:gap-4">
-          {/* nosotros y experiencia */}
-          {links.slice(0, 2).map(({ id, label, href, icon }) => (
+        <ul className="hidden flex-1 items-center justify-evenly lg:flex min-[1440px]:gap-4">          
+          {/* links antes de proyecto */}
+          {linksAntes.map(({ id, label, href, icon }) => (
             <li key={id}>
               <PillButton
                 href={href}
@@ -135,7 +141,7 @@ export default function Navbar() {
                 <div className="relative flex justify-center items-center size-[20px]">
                   <ProyectoIcon />
                 </div>
-                {links[2].label}
+                {proyecto.label}
                 <DropdownArrow
                   className={`w-[20px] transition-transform duration-200 ${isProyectoSelected ? "rotate-180" : "rotate-0"}`}
                 />
@@ -170,8 +176,8 @@ export default function Navbar() {
             </motion.div>
           </li>
 
-          {/* cotizador y ubicación */}
-          {links.slice(3, 5).map(({ id, label, href, icon }) => (
+          {/* links después de proyecto */}
+          {linksDespues.map(({ id, label, href, icon }) => (
             <li key={id}>
               <PillButton
                 href={href}

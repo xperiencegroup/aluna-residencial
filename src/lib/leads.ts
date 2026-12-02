@@ -1,81 +1,52 @@
 /*
- * Envío de leads del one-pager.
- * TODO (integración pendiente): conectar con HubSpot o con /api/onboarding de la app CX.
- * Mientras tanto las funciones simulan el envío y solo guardan el lead en localStorage,
- * así los componentes no cambian cuando se conecte el backend.
+ * Envío de leads a HubSpot (Forms API v3).
+ * Envía exactamente los mismos campos que el WordPress anterior.
  */
-import type { DatosLead } from "@/types/xperience-form";
-// import folletoPdf from "@/assets/fichas/Aluna _ Brochure comercial.pdf";
 
-/** Apagar mientras se configura HubSpot: los formularios no se abren. */
-export const FORMULARIOS_ACTIVOS = true;
-/** Descarga de fichas técnicas en los popups de modelo. */
-export const FICHAS_ACTIVAS = false;
-const DIAS_VIGENCIA = 7;
-const VIGENCIA_MS = DIAS_VIGENCIA * 24 * 60 * 60 * 1000;
+const HS_PORTAL_ID = "50291758";
+const HS_FORM_LISTA_ESPERA = "fa6a985e-10a6-43a6-8673-9d6ab64386d1";
+const MEDIO_LISTA_ESPERA = "Web Cotizar";
 
-/** Folleto comercial */
-export const FOLLETO_URL = "";
-export const NOMBRE_FOLLETO = "Folleto comercial Aluna Residencial.pdf";
+export const MODELOS_LISTA_ESPERA = ["ALUNA 70", "ALUNA 90", "ALUNA 100"] as const;
+export type ModeloListaEspera = (typeof MODELOS_LISTA_ESPERA)[number];
 
-const KEY = "aluna_residencial_lead";
-
-/** TODO: URL del aviso de privacidad (pendiente) */
-export const AVISO_PRIVACIDAD_URL = "#";
-
-type LeadGuardado = DatosLead;
-
-type Registro = {
-  datos: LeadGuardado;
-  guardadoEn: number;
+/** Valor interno de la propiedad modelo_de_interes en HubSpot */
+const MODELO_HS: Record<ModeloListaEspera, string> = {
+  "ALUNA 70": "Modelo 70",
+  "ALUNA 90": "Modelo 90",
+  "ALUNA 100": "Modelo 100",
 };
 
-export function getLeadGuardado(): LeadGuardado | null {
-  try {
-    const raw = localStorage.getItem(KEY);
-    if (!raw) return null;
+export type DatosListaEspera = {
+  nombre: string; // nombre completo
+  correo: string;
+  telefono: string; // E.164, ej. +50281111122
+  modelo: ModeloListaEspera;
+  comentarios?: string;
+};
 
-    const registro = JSON.parse(raw) as Partial<Registro>;
+type CampoHS = { name: string; value: string };
 
-    // restar tiempo para verificar si no ha caducido
-    const vigente =
-      typeof registro.guardadoEn === "number" &&
-      Date.now() - registro.guardadoEn < VIGENCIA_MS;
-
-    if (!vigente || !registro.datos) {
-      localStorage.removeItem(KEY);
-      return null;
-    }
-
-    return registro.datos;
-  } catch {
-    return null;
-  }
+async function enviarHubSpot(formId: string, fields: CampoHS[]) {
+  const res = await fetch(
+    `https://api.hsforms.com/submissions/v3/integration/submit/${HS_PORTAL_ID}/${formId}`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ fields }),
+    },
+  );
+  if (!res.ok) throw new Error(`HubSpot respondió ${res.status}`);
 }
 
-function guardarLead(lead: LeadGuardado) {
-  try {
-    const registro: Registro = { datos: lead, guardadoEn: Date.now() };
-    localStorage.setItem(KEY, JSON.stringify(registro));
-  } catch {
-    // modo privado / almacenamiento lleno: no bloquea el flujo
-  }
-}
-
-const esperar = (ms: number) => new Promise((r) => setTimeout(r, ms));
-
-/** Formulario del folleto comercial */
-export async function solicitarFolleto(datos: DatosLead): Promise<void> {
-  guardarLead({ ...getLeadGuardado(), ...datos });
-  await esperar(500); // simulación
-}
-
-/** Descarga un archivo sin salir de la página */
-export function descargar(href: string, nombre: string) {
-  const a = document.createElement("a");
-  a.href = href;
-  a.download = nombre;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
+/** Formulario "Lista de espera" (antes Cotizador) */
+export async function entrarListaEspera(datos: DatosListaEspera): Promise<void> {
+  await enviarHubSpot(HS_FORM_LISTA_ESPERA, [
+    { name: "firstname", value: datos.nombre.trim().replace(/\s+/g, " ") },
+    { name: "email", value: datos.correo.trim() },
+    { name: "phone", value: datos.telefono },
+    { name: "modelo_de_interes", value: MODELO_HS[datos.modelo] },
+    { name: "message", value: datos.comentarios?.trim() ?? "" },
+    { name: "medio", value: MEDIO_LISTA_ESPERA },
+  ]);
 }

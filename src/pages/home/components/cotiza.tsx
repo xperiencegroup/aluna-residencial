@@ -17,21 +17,13 @@ export default function Cotiza() {
         className="absolute -bottom-4 -left-24 scale-115 max-lg:hidden"
       />
 
-      {/* conoce el proyecto */}
+      {/* lista de espera */}
       <div className="flex w-full max-w-7xl max-lg:flex-col max-lg:gap-0">
         <div className="flex flex-col justify-center items-center w-full min-h-svh px-[24px] py-[50px] lg:py-[34px] lg:px-[30px] max-lg:min-h-0">
-          <div className="flex flex-col justify-between w-full max-w-[620px] min-[1440px]:max-w-[700px] min-[1920px]:max-w-[900px] h-full max-h-[660px] min-[1920px]:max-h-[820px] pt-[24px] max-lg:max-h-none max-lg:justify-start max-lg:gap-[15px] max-lg:pt-0">
-            {/* title */}
-            <h2 className="hero-2 text-center text-proposito max-md:text-[30px]">
-              <span className="font-semibold">Cotiza</span>{" "}
-              <span className="font-bold italic">tu casa</span>
+          <div className="flex flex-col justify-center gap-[40px] min-[1920px]:gap-[56px] w-full max-w-[620px] min-[1440px]:max-w-[700px] min-[1920px]:max-w-[900px] h-full pt-[24px] max-lg:justify-start max-lg:gap-[15px] max-lg:pt-0">            {/* title */}
+            <h2 className="hero-2 font-semibold text-center text-proposito max-md:text-[30px]">
+              Lista de espera
             </h2>
-
-            {/* subtitle */}
-            <p className="subtitle text-center text-proposito max-md:text-[17px]">
-              Déjanos tus datos y un asesor te compartirá precios, <br />{" "}
-              modelos y disponibilidad.
-            </p>
 
             {/* form */}
             <FormularioCotiza />
