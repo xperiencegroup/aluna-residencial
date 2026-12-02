@@ -16,6 +16,7 @@ import {
 
 type CotizaValues = {
   nombre: string;
+  apellidos: string;
   telefono: string; // E.164 (lo llena PhoneField)
   correo: string;
   modelo: string;
@@ -24,19 +25,19 @@ type CotizaValues = {
 /* Clases compartidas.
    - pl-[56px] deja espacio al icono
    - aria-[invalid=true]: pinta el borde de rojo cuando hay error */
-const input = `w-full py-[20px] max-md:py-[16px] min-[1920px]:py-[26px] pl-[55px] min-[1920px]:pl-[68px] pr-[20px] rounded-[10px] min-[1920px]:rounded-[12px] drop-shadow
-  border border-origen bg-white text-origen placeholder:text-origen/50
+const input = `w-full py-[20px] max-md:py-[16px] min-[1920px]:py-[26px] pl-[55px] min-[1920px]:pl-[68px] pr-[20px] rounded-[10px] min-[1920px]:rounded-[12px]
+  border border-proposito bg-[#E1F1DC] text-origen placeholder:text-proposito
   formulario-input italic outline-none transition-colors duration-200
   aria-[invalid=true]:border-error`;
 
 /* Teléfono: mismo estilo, sin padding izquierdo (lo calcula intl-tel-input) */
-const inputTelefono = `w-full py-[20px] max-md:py-[16px] min-[1920px]:py-[26px] pr-[20px] rounded-[10px] min-[1920px]:rounded-[12px] drop-shadow
-  border border-origen bg-white text-origen placeholder:text-origen/50
+const inputTelefono = `w-full py-[20px] max-md:py-[16px] min-[1920px]:py-[26px] pr-[20px] rounded-[10px] min-[1920px]:rounded-[12px]
+  border border-proposito bg-[#E1F1DC] text-origen placeholder:text-proposito
   formulario-input italic outline-none transition-colors duration-200
   aria-[invalid=true]:border-error`;
 
-const inputSelect = `w-full py-[20px] max-md:py-[16px] min-[1920px]:py-[26px] pl-[55px] min-[1920px]:pl-[68px] pr-[20px] rounded-[10px] min-[1920px]:rounded-[12px] drop-shadow
-  border border-origen bg-white text-origen has-[option[value='']:checked]:text-origen/50
+const inputSelect = `w-full py-[20px] max-md:py-[16px] min-[1920px]:py-[26px] pl-[55px] min-[1920px]:pl-[68px] pr-[20px] rounded-[10px] min-[1920px]:rounded-[12px]
+  border border-proposito bg-[#E1F1DC] text-origen has-[option[value='']:checked]:text-proposito
   formulario-input italic outline-none transition-colors duration-200
   aria-[invalid=true]:border-error`;
 
@@ -72,7 +73,7 @@ export default function FormularioCotiza() {
     formState: { errors, isSubmitting },
   } = useForm<CotizaValues>({
     mode: "onTouched",
-    defaultValues: { nombre: "", telefono: "", correo: "", modelo: "" },
+    defaultValues: { nombre: "", apellidos: "", telefono: "", correo: "", modelo: "" },
   });
 
   const onSubmit = async (data: CotizaValues) => {
@@ -80,6 +81,7 @@ export default function FormularioCotiza() {
       setStatus("idle");
       await entrarListaEspera({
         nombre: data.nombre,
+        apellidos: data.apellidos,
         correo: data.correo,
         telefono: data.telefono,
         modelo: data.modelo as ModeloListaEspera,
@@ -99,26 +101,52 @@ export default function FormularioCotiza() {
       className="flex flex-col gap-[15px] lg:gap-[24px] min-[1920px]:gap-[32px]"
     >
       {/* nombre */}
+      {/* nombre */}
       <div className="relative">
         <img src={userIcon} alt="" aria-hidden="true" className={icon} />
         <input
           id="nombre"
           type="text"
-          autoComplete="name"
-          placeholder="Nombre completo"
-          aria-label="Nombre completo"
+          autoComplete="given-name"
+          placeholder="Nombre"
+          aria-label="Nombre"
           aria-invalid={!!errors.nombre}
           aria-describedby={errors.nombre ? "nombre-error" : undefined}
           className={input}
           {...register("nombre", {
-            required: "Escribe tu nombre completo",
-            minLength: { value: 3, message: "El nombre es demasiado corto" },
+            required: "Escribe tu nombre",
+            minLength: { value: 2, message: "El nombre es demasiado corto" },
           })}
         />
         {errors.nombre && (
           <p id="nombre-error" role="alert" className={error}>
             <ErrorIcon />
             {errors.nombre.message}
+          </p>
+        )}
+      </div>
+
+      {/* apellidos */}
+      <div className="relative">
+        <img src={userIcon} alt="" aria-hidden="true" className={icon} />
+        <input
+          id="apellidos"
+          type="text"
+          autoComplete="family-name"
+          placeholder="Apellidos"
+          aria-label="Apellidos"
+          aria-invalid={!!errors.apellidos}
+          aria-describedby={errors.apellidos ? "apellidos-error" : undefined}
+          className={input}
+          {...register("apellidos", {
+            required: "Escribe tus apellidos",
+            minLength: { value: 2, message: "Los apellidos son demasiado cortos" },
+          })}
+        />
+        {errors.apellidos && (
+          <p id="apellidos-error" role="alert" className={error}>
+            <ErrorIcon />
+            {errors.apellidos.message}
           </p>
         )}
       </div>

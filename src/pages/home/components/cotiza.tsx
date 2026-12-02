@@ -31,7 +31,7 @@ export default function Cotiza() {
         </div>
 
         {/* second text */}
-        <div className="relative flex w-full items-center justify-center px-6 pb-16 pt-4 sm:px-10 lg:max-w-[580px] lg:shrink-0 lg:px-[30px] lg:py-[34px] xl:max-w-[42vw]">
+        <div className="relative flex w-full items-center justify-center px-6 pb-16 pt-4 sm:px-10 lg:w-[42%] lg:max-w-[580px] lg:shrink-0 lg:px-[30px] lg:py-[34px]">
           <div className="flex w-full max-w-[464px] flex-col gap-4 text-center text-proposito lg:gap-6 lg:text-right">
             <h3 className="subtitle font-bold italic text-balance">
               Conoce el rango de precios <br className="max-lg:hidden" />y

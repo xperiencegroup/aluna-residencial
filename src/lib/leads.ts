@@ -18,7 +18,8 @@ const MODELO_HS: Record<ModeloListaEspera, string> = {
 };
 
 export type DatosListaEspera = {
-  nombre: string; // nombre completo
+  nombre: string;
+  apellidos: string;
   correo: string;
   telefono: string; // E.164, ej. +50281111122
   modelo: ModeloListaEspera;
@@ -41,8 +42,11 @@ async function enviarHubSpot(formId: string, fields: CampoHS[]) {
 
 /** Formulario "Lista de espera" (antes Cotizador) */
 export async function entrarListaEspera(datos: DatosListaEspera): Promise<void> {
+  const limpiar = (s: string) => s.trim().replace(/\s+/g, " ");
+
   await enviarHubSpot(HS_FORM_LISTA_ESPERA, [
-    { name: "firstname", value: datos.nombre.trim().replace(/\s+/g, " ") },
+    { name: "firstname", value: limpiar(datos.nombre) },
+    { name: "lastname", value: limpiar(datos.apellidos) },
     { name: "email", value: datos.correo.trim() },
     { name: "phone", value: datos.telefono },
     { name: "modelo_de_interes", value: MODELO_HS[datos.modelo] },
