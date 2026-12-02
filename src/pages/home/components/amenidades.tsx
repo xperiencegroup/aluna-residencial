@@ -30,15 +30,15 @@ export default function Amenidades() {
         </p>
 
         {/* botones sm en adelante */}
-        <ul className="max-sm:hidden flex justify-end flex-wrap gap-2">
+        <ul className="max-sm:hidden flex flex-wrap justify-end gap-2 xl:grid xl:w-full xl:grid-cols-6 xl:gap-[8px] min-[1440px]:gap-[12px]">
           {amenidades.map((amenidad) => (
-            <li key={amenidad.id} className="max-xl:shrink-0 max-xl:snap-start">
+            <li key={amenidad.id} className="xl:min-w-0">
               <PillButton
                 Icon={amenidad.Icon}
                 current={selected.id === amenidad.id}
                 onClick={() => onSelect(amenidad)}
                 base="bg-beige border-proposito text-proposito"
-                className="w-[200px] whitespace-nowrap"
+                className="w-[200px] whitespace-nowrap xl:w-full xl:px-[10px] xl:gap-[6px] xl:text-[13px] min-[1440px]:px-[16px] min-[1440px]:gap-[10px] min-[1440px]:text-[15px] min-[1920px]:text-[16px]"
               >
                 {amenidad.label}
               </PillButton>

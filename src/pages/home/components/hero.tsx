@@ -37,8 +37,11 @@ export default function Hero() {
           alt="Logo Aluna Residencial"
           className="w-full max-md:max-w-[240px] max-w-[322px]"
         />
+        <p className="hero-2 font-bold uppercase text-horizonte max-md:text-[32px]">
+          100% reservado
+        </p>        
 
-        <div className="flex flex-col gap-[30px] max-md:gap-[24px]">
+        <div className="flex flex-col gap-[30px] max-md:gap-[24px] opacity-[0.5]">
           <h1 className="hero min-[1440px]:text-[52px] min-[1920px]:text-[58px] max-md:text-[34px]">
             <span className="text-beige font-semibold">El lugar donde</span>
             <br />
