@@ -69,7 +69,7 @@ export default function FormularioCotiza() {
     try {
       setStatus("idle");
       console.log(data);
-      track(TRACK.cotizador.submit, { id: data.modelo, origen: "cotizador" });
+      /* track(TRACK.cotizador.submit, { id: data.modelo, origen: "cotizador" }); */
       reset();
       setStatus("success");
     } catch {
