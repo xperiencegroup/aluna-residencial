@@ -6,6 +6,8 @@ import path from "node:path";
 
 // https://vite.dev/config/
 export default defineConfig({
+  // "/" en Vercel y local; "/alunaresidencial/" en SiteGround (lo pasa el workflow)
+  base: process.env.VITE_BASE ?? "/",
   plugins: [
     react(),
     babel({ presets: [reactCompilerPreset()] }),
